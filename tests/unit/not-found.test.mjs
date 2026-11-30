@@ -32,8 +32,11 @@ describe.skipIf(!hasBuild)("404 page", () => {
   });
 
   it("is kept out of the sitemap and llms.txt", () => {
-    expect(fs.readFileSync("dist/sitemap-0.xml", "utf8")).not.toContain("404");
-    expect(fs.readFileSync("dist/llms.txt", "utf8")).not.toContain("404");
+    // Match the page's own paths, not any "404" (an external URL such as a CNA
+    // article id 202404030090 contains the digits).
+    const notFoundPath = /\/404(\/|\.html)/;
+    expect(fs.readFileSync("dist/sitemap-0.xml", "utf8")).not.toMatch(notFoundPath);
+    expect(fs.readFileSync("dist/llms.txt", "utf8")).not.toMatch(notFoundPath);
   });
 });
 

@@ -88,6 +88,32 @@ topics:
       - { title: "非常通信確保のためのガイド・マニュアル（日本非常通信協議會）", url: https://www.bousai.go.jp/kaigirep/houkokusho/hukkousesaku/saigaitaiou/output_html_1/pdf/4.pdf }
       - { title: "若大規模斷網我們該怎麼辦？民間自主 Meshtastic 現場紀錄", url: https://kuma-academy.org/article/292 }
       - { title: "數位發展部", url: https://moda.gov.tw/ }
+  - id: internet-outage
+    name: 斷網
+    alt: [斷網韌性, 戰時斷網, 斷網降速, 網路中斷]
+    def: 斷網是指網際網路或行動網路中斷、嚴重降速或只剩部分連線，原因可能是海纜受損、地震颱風、停電，或戰時的攻擊與干擾。數位韌性手冊盤點了台灣可能發生全國性斷網的災害風險與斷網情境分級，也整理了斷網時還能用的離線替代品與資訊來源。
+    pages: [scenarios/outage-risks, scenarios/levels, scenarios/submarine-cables, prepare/comms-backup, respond/communication, selfhost/alternatives]
+    site: [/about/]
+    further:
+      - { title: "什麼是斷網？定義、台灣脈絡與相關文章", url: https://crcolab.art/topics/internet-outage/ }
+      - { title: "家庭用數位防災包：斷網斷電時，家裡的數位生活怎麼撐下去", url: https://crcolab.art/ideas/household-digital-go-bag/ }
+      - { title: "How does your digital service’s internet resilience stand in Taiwan?", url: https://crcolab.art/pub/net-resil-report-2026/ }
+      - { title: "強震影響三大電信172個基地台 NCC：估今天可修復", url: https://www.cna.com.tw/news/ahel/202404030090.aspx }
+      - { title: "丹娜絲颱風應變處置與復原情形", url: https://www.ey.gov.tw/Page/448DE008087A1971/d6215b19-fc53-4373-989b-80ef81bf8277 }
+      - { title: "網路韌性入口網", url: https://resilience.ocf.tw/ }
+  - id: outage-drills
+    name: 斷網演練與城鎮韌性演習
+    alt: [城鎮韌性演習, 行動網路降速演習, 斷網演練, 城鎮韌性, 演習]
+    def: 斷網演練是在真的斷網前，先模擬網路中斷或降速，練習聯絡、取得資訊與切換備案。台灣的城鎮韌性演習在 2026 年首度加入行動網路降速演習；數位韌性手冊整理了演練時用得到的避難場所查詢、預防通訊中斷的準備，以及災時的正確資訊來源。
+    pages: [prepare/shelter-locations, prepare/comms-backup, respond/communication]
+    further:
+      - { title: "什麼是斷網演練與城鎮韌性演習？定義、台灣脈絡與相關文章", url: https://crcolab.art/topics/outage-drills/ }
+      - { title: "為什麼要進行「行動網路降速」演習？有意義嗎？", url: https://crcolab.art/ideas/2026-07-22-mobile-network-throttling-drill/ }
+      - { title: "2026 城鎮韌性演習：你的 30 分鐘網路生存指南", url: https://crcolab.art/ideas/2026-07-28-30-minute-network-survival-guide/ }
+      - { title: "城鎮韌性演習14縣市手機降速非斷網 影響範圍一篇看懂", url: https://www.cna.com.tw/news/aipl/202607210026.aspx }
+      - { title: "教育部全民安全指引專區", url: https://www.edu.tw/PrepareEDU/Default.aspx }
+      - { title: "Locked Shields（北約網路防禦演習）", url: https://ccdcoe.org/locked-shields/ }
+      - { title: "TAISTO 數位韌性演習（芬蘭）", url: https://dvv.fi/taisto }
   - id: submarine-cables
     name: 海纜
     alt: [海底電纜, Submarine Cable, Undersea Cable]

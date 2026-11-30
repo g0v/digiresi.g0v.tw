@@ -132,7 +132,7 @@ export const PAGES: Record<string, PageSeo> = {
 PAGES[TOPICS_PATH] = {
   title: composeTitle("主題：全社會韌性、數位韌性、通訊韌性與民防", "zh"),
   description:
-    "數位韌性手冊的主題索引：全社會韌性、防衛韌性、灰色地帶作戰、民防、數位韌性、通訊韌性、海纜、低軌衛星、Meshtastic 與公民科技，每個主題附定義與手冊裡的相關頁面。",
+    "數位韌性手冊的主題索引：全社會韌性、防衛韌性、灰色地帶作戰、民防、數位韌性、通訊韌性、斷網、斷網演練與城鎮韌性演習、海纜、低軌衛星、Meshtastic 與公民科技，每個主題附定義與手冊裡的相關頁面。",
   lang: "zh",
   og: { heading: "主題", kicker: "主題 TOPICS" },
 };
