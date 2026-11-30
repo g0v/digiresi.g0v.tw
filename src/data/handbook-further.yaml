@@ -1,0 +1,62 @@
+# 手冊頁的延伸閱讀：key 為頁面 id（= 網址 /handbook/<id>/），顯示在該頁的「相關主題」下方。
+# src/content/handbook/ 由 `npm run sync` 從 HackMD 同步、不能手改，所以外部的相關文章記在這裡。
+# 規則：只連內容真的對得上的頁面（同一個主題、情境或教學），title 用該頁的實際標題；
+# 不另外標註來源。tests/unit/topics.test.ts 檢查 key 都是存在的手冊頁。
+
+mesh/intro:
+  - { title: "Meshtastic 新手工作坊", url: https://crcolab.art/events/2026-07-19-mesh-newbies-workshop/ }
+  - { title: "台灣民間 Meshtastic 覆蓋率已達 80%", url: https://crcolab.art/records/2026-06-15-rti-meshtastic/ }
+  - { title: "「網路斷掉的時候，沒有人準備好備用方案」", url: https://crcolab.art/records/2026-04-20-kuma-academy-mesh-workshop/ }
+mesh/buying:
+  - { title: "Meshtastic 新手工作坊", url: https://crcolab.art/events/2026-07-19-mesh-newbies-workshop/ }
+  - { title: "台灣民間 Meshtastic 覆蓋率已達 80%", url: https://crcolab.art/records/2026-06-15-rti-meshtastic/ }
+mesh/firmware:
+  - { title: "Meshtastic 新手工作坊", url: https://crcolab.art/events/2026-07-19-mesh-newbies-workshop/ }
+mesh/taiwan-mesh:
+  - { title: "台灣民間 Meshtastic 覆蓋率已達 80%", url: https://crcolab.art/records/2026-06-15-rti-meshtastic/ }
+  - { title: "Slides of Undersea Cable Issue and Introduction of Meshtastic Taiwan", url: https://crcolab.art/events/2026-05-06-panel-invited-by-rsf/ }
+mesh/g0mesh:
+  - { title: "台灣民間 Meshtastic 覆蓋率已達 80%", url: https://crcolab.art/records/2026-06-15-rti-meshtastic/ }
+  - { title: "「網路斷掉的時候，沒有人準備好備用方案」", url: https://crcolab.art/records/2026-04-20-kuma-academy-mesh-workshop/ }
+mesh/g0mesh-quickstart:
+  - { title: "Meshtastic 新手工作坊", url: https://crcolab.art/events/2026-07-19-mesh-newbies-workshop/ }
+prepare/certifications:
+  - { title: "在廢土之濱練習存活", url: https://crcolab.art/events/2026-06-27-wilderness-survival-talk/ }
+prepare/comms-backup:
+  - { title: "給公民社會的數位防災包", url: https://crcolab.art/pub/cso-gobag/ }
+  - { title: "2026 城鎮韌性演習：你的 30 分鐘網路生存指南", url: https://crcolab.art/ideas/2026-07-28-30-minute-network-survival-guide/ }
+  - { title: "家庭用數位防災包：斷網斷電時，家裡的數位生活怎麼撐下去", url: https://crcolab.art/ideas/household-digital-go-bag/ }
+prepare/first-aid:
+  - { title: "在廢土之濱練習存活", url: https://crcolab.art/events/2026-06-27-wilderness-survival-talk/ }
+prepare/go-bag:
+  - { title: "家庭用數位防災包：斷網斷電時，家裡的數位生活怎麼撐下去", url: https://crcolab.art/ideas/household-digital-go-bag/ }
+  - { title: "給公民社會的數位防災包", url: https://crcolab.art/pub/cso-gobag/ }
+prepare/household-supplies:
+  - { title: "家庭用數位防災包：斷網斷電時，家裡的數位生活怎麼撐下去", url: https://crcolab.art/ideas/household-digital-go-bag/ }
+prepare/shelter-locations:
+  - { title: "2026 城鎮韌性演習：你的 30 分鐘網路生存指南", url: https://crcolab.art/ideas/2026-07-28-30-minute-network-survival-guide/ }
+respond/communication:
+  - { title: "給公民社會的數位防災包", url: https://crcolab.art/pub/cso-gobag/ }
+  - { title: "斷網與斷電情境下的通訊韌性", url: https://crcolab.art/records/2026-06-08-rti-blackout-resilience/ }
+  - { title: "「斷網防災包」簡報下載（Action! 灰色地帶生存指南論壇）", url: https://crcolab.art/events/2026-08-30-greyzone-forum-slides/ }
+respond/health:
+  - { title: "在廢土之濱練習存活", url: https://crcolab.art/events/2026-06-27-wilderness-survival-talk/ }
+respond/transport:
+  - { title: "2026 城鎮韌性演習：你的 30 分鐘網路生存指南", url: https://crcolab.art/ideas/2026-07-28-30-minute-network-survival-guide/ }
+scenarios/levels:
+  - { title: "How does your digital service’s internet resilience stand in Taiwan?", url: https://crcolab.art/pub/net-resil-report-2026/ }
+  - { title: "數位韌性論壇：台灣對外網路流量劇減模擬", url: https://crcolab.art/ideas/2026-03-25-crc-march-25-decks/ }
+scenarios/outage-risks:
+  - { title: "為什麼要進行「行動網路降速」演習？有意義嗎？", url: https://crcolab.art/ideas/2026-07-22-mobile-network-throttling-drill/ }
+  - { title: "斷網與斷電情境下的通訊韌性", url: https://crcolab.art/records/2026-06-08-rti-blackout-resilience/ }
+  - { title: "比較台灣與烏克蘭資安防衛經驗", url: https://crcolab.art/records/2026-04-10-dset-forum-coverage/ }
+scenarios/submarine-cables:
+  - { title: "【數位韌性論壇】地緣政治下海纜與網路基礎設施", url: https://crcolab.art/events/2026-03-25-digital-resilience-forum/ }
+  - { title: "數位韌性論壇——海纜、流量與應對方案", url: https://crcolab.art/records/2026-03-27-rti-forum-coverage/ }
+  - { title: "How does your digital service’s internet resilience stand in Taiwan?", url: https://crcolab.art/pub/net-resil-report-2026/ }
+selfhost/alternatives:
+  - { title: "家庭用數位防災包：斷網斷電時，家裡的數位生活怎麼撐下去", url: https://crcolab.art/ideas/household-digital-go-bag/ }
+  - { title: "How does your digital service’s internet resilience stand in Taiwan?", url: https://crcolab.art/pub/net-resil-report-2026/ }
+selfhost/saas-guide:
+  - { title: "How does your digital service’s internet resilience stand in Taiwan?", url: https://crcolab.art/pub/net-resil-report-2026/ }
+  - { title: "數位韌性論壇：台灣對外網路流量劇減模擬", url: https://crcolab.art/ideas/2026-03-25-crc-march-25-decks/ }

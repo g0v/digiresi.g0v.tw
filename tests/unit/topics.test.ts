@@ -3,7 +3,7 @@ import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { DESCRIPTION_MAX, DESCRIPTION_MIN, charLength } from "../../src/lib/seo";
 import { PAGES } from "../../src/lib/seo/pages";
-import { TOPICS, topicPath, topicsOfPage } from "../../src/lib/seo/topics";
+import { HANDBOOK_FURTHER, TOPICS, topicPath, topicsOfPage } from "../../src/lib/seo/topics";
 
 const HANDBOOK = path.resolve("src/content/handbook");
 const handbookIds = (dir = HANDBOOK): string[] =>
@@ -40,6 +40,16 @@ describe("topics (src/data/topics.yaml)", () => {
       const hosts = new Set(t.further.map((f) => new URL(f.url).hostname));
       expect(hosts.size, `${t.id} further-reading hosts`).toBeGreaterThanOrEqual(3);
       for (const f of t.further) expect(f.title, f.url).toBeTruthy();
+    }
+  });
+
+  it("keys handbook further reading by real pages, with titled absolute links", () => {
+    for (const [id, links] of Object.entries(HANDBOOK_FURTHER)) {
+      expect(ids, `handbook-further.yaml key ${id}`).toContain(id);
+      for (const f of links) {
+        expect(f.title, `${id} → ${f.url}`).toBeTruthy();
+        expect(f.url, id).toMatch(/^https:\/\//);
+      }
     }
   });
 

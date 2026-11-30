@@ -62,7 +62,9 @@ Baseline: **https://crcolab.art** (repo `crcolab/crccolab.github.io`; the old
   handbook pages a 相關主題 nav and JSON-LD `about`/`keywords`, and the Organization `knowsAbout`.
   Each topic's `further` lists external further reading by the pages' own titles, from varied
   sources (government, international bodies, open-source projects, civil society, media), always
-  including crcolab.art's `/topics/<id>/` (same ids), linked without naming the source. Every handbook page needs at least one topic (`tests/unit/topics.test.ts`), so a page
+  including crcolab.art's `/topics/<id>/` (same ids) and related crcolab.art articles, linked without
+  naming the source. **`src/data/handbook-further.yaml`** adds a 延伸閱讀 list to individual handbook
+  pages (keyed by page id): only pages whose content genuinely matches, by their own titles. Every handbook page needs at least one topic (`tests/unit/topics.test.ts`), so a page
   added by `npm run sync` must be added to a topic. Topic pages stay out of the header and footer
   navigation; readers reach them from the handbook index and each handbook page's 相關主題.
 - **Crawl and AI files:** `src/pages/robots.txt.ts` (Content Signals, AI crawler

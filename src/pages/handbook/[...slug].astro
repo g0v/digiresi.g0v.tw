@@ -8,7 +8,7 @@ import { ogImagePath } from "../../lib/seo";
 import { handbookSeo } from "../../lib/seo/handbook";
 import { ogAlt } from "../../lib/seo/pages";
 import { handbookJsonLd } from "../../lib/seo/jsonld";
-import { topicPath, topicsOfPage } from "../../lib/seo/topics";
+import { handbookFurther, topicPath, topicsOfPage } from "../../lib/seo/topics";
 
 export async function getStaticPaths() {
   const pages = await getCollection("handbook");
@@ -31,6 +31,7 @@ const sectionName = SECTION_NAMES[page.data.section];
 const seo = handbookSeo(page);
 const path = `/handbook/${page.id}/`;
 const topics = topicsOfPage(page.id);
+const further = handbookFurther(page.id);
 ---
 <BaseLayout
   title={seo.title}
@@ -65,6 +66,14 @@ const topics = topicsOfPage(page.id);
           {topics.map((t) => <li><a href={withBase(topicPath(t.id))}>{t.name}</a></li>)}
         </ul>
       </nav>
+    )}
+    {further.length > 0 && (
+      <section class="article-further" aria-labelledby="further-title">
+        <h2 id="further-title" class="further-title">延伸閱讀</h2>
+        <ul>
+          {further.map((f) => <li>→ <a href={f.url} rel="external">{f.title}</a></li>)}
+        </ul>
+      </section>
     )}
     <nav class="article-nav" aria-label="前後頁">
       <span>
@@ -102,6 +111,17 @@ const topics = topicsOfPage(page.id);
     padding: 0 14px;
     border: var(--border);
   }
+  .article-further {
+    margin-top: 24px;
+    font-family: var(--font-mono);
+  }
+  .article-further .further-title {
+    margin: 0 0 8px;
+    font-size: inherit;
+    font-weight: 400;
+    color: var(--ink-2);
+  }
+  .article-further ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
   .handbook-page {
     max-width: var(--container);
     margin: 0 auto;

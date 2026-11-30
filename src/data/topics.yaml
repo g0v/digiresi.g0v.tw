@@ -7,7 +7,7 @@
 #   以及手冊共筆裡實際有的內容，不加共筆沒有的數字或事實。
 # - `further` 是延伸閱讀的外部連結（title 用該頁的實際標題），來源要多樣：政府、國際組織、
 #   開源專案、民間社群與媒體。每個主題都連到 crcolab.art 同 id 的主題頁（附出處的台灣政策
-#   脈絡與數據），只放連結，不另外標註來源。
+#   脈絡與數據），以及 crcolab.art 上內容相關的文章；只放連結，不另外標註來源。
 # - `site` 是同一主題的站內非手冊頁面。
 topics:
   - id: whole-of-society-resilience
@@ -18,6 +18,8 @@ topics:
     site: [/about/]
     further:
       - { title: "什麼是全社會韌性？定義、台灣脈絡與相關文章", url: https://crcolab.art/topics/whole-of-society-resilience/ }
+      - { title: "公民社會如何參與數位韌性：台灣與印太對話", url: https://crcolab.art/events/2026-11-25-civil-society-indo-pacific-dialogue/ }
+      - { title: "給公民社會的數位防災包", url: https://crcolab.art/pub/cso-gobag/ }
       - { title: "教育部全民安全指引專區", url: https://www.edu.tw/PrepareEDU/Default.aspx }
       - { title: "Resilience, civil preparedness and Article 3（NATO）", url: https://www.nato.int/cps/en/natohq/topics_132722.htm }
       - { title: "In case of crisis or war（瑞典民眾危機準備手冊）", url: https://www.mcf.se/en/advice-for-individuals/the-brochure-in-case-of-crisis-or-war/ }
@@ -29,6 +31,8 @@ topics:
     pages: [scenarios/levels, scenarios/outage-risks, scenarios/submarine-cables]
     further:
       - { title: "什麼是防衛韌性？定義、台灣脈絡與相關文章", url: https://crcolab.art/topics/defense-resilience/ }
+      - { title: "比較台灣與烏克蘭資安防衛經驗", url: https://crcolab.art/records/2026-04-10-dset-forum-coverage/ }
+      - { title: "在廢土之濱練習存活", url: https://crcolab.art/events/2026-06-27-wilderness-survival-talk/ }
       - { title: "國防安全研究院", url: https://indsr.org.tw/ }
       - { title: "Resilience, civil preparedness and Article 3（NATO）", url: https://www.nato.int/cps/en/natohq/topics_132722.htm }
       - { title: "Locked Shields（北約網路防禦演習）", url: https://ccdcoe.org/locked-shields/ }
@@ -39,6 +43,7 @@ topics:
     pages: [scenarios/submarine-cables, respond/communication]
     further:
       - { title: "什麼是灰色地帶作戰（灰色作戰）？定義、台灣脈絡與相關文章", url: https://crcolab.art/topics/grey-zone/ }
+      - { title: "「斷網防災包」簡報下載（Action! 灰色地帶生存指南論壇）", url: https://crcolab.art/events/2026-08-30-greyzone-forum-slides/ }
       - { title: "水面下的台海危機？海底電纜：中國灰色地帶戰略新章", url: https://news.pts.org.tw/projects/taiwan-submarine-cable/ }
       - { title: "Doublethink Lab 台灣民主實驗室", url: https://doublethinklab.org/ }
       - { title: "國防安全研究院", url: https://indsr.org.tw/ }
@@ -50,6 +55,9 @@ topics:
     site: [/about/]
     further:
       - { title: "什麼是民防？定義、台灣脈絡與相關文章", url: https://crcolab.art/topics/civil-defense/ }
+      - { title: "2026 城鎮韌性演習：你的 30 分鐘網路生存指南", url: https://crcolab.art/ideas/2026-07-28-30-minute-network-survival-guide/ }
+      - { title: "為什麼要進行「行動網路降速」演習？有意義嗎？", url: https://crcolab.art/ideas/2026-07-22-mobile-network-throttling-drill/ }
+      - { title: "在廢土之濱練習存活", url: https://crcolab.art/events/2026-06-27-wilderness-survival-talk/ }
       - { title: "教育部全民安全指引專區", url: https://www.edu.tw/PrepareEDU/Default.aspx }
       - { title: "內政部消防署", url: https://www.nfa.gov.tw/ }
       - { title: "黑熊學院", url: https://kuma-academy.org/ }
@@ -62,6 +70,9 @@ topics:
     site: [/about/, /schedule/]
     further:
       - { title: "什麼是數位韌性？定義、台灣脈絡與相關文章", url: https://crcolab.art/topics/digital-resilience/ }
+      - { title: "【數位韌性論壇】地緣政治下海纜與網路基礎設施", url: https://crcolab.art/events/2026-03-25-digital-resilience-forum/ }
+      - { title: "家庭用數位防災包：斷網斷電時，家裡的數位生活怎麼撐下去", url: https://crcolab.art/ideas/household-digital-go-bag/ }
+      - { title: "How does your digital service’s internet resilience stand in Taiwan?", url: https://crcolab.art/pub/net-resil-report-2026/ }
       - { title: "數位發展部", url: https://moda.gov.tw/ }
       - { title: "網路韌性入口網", url: https://resilience.ocf.tw/ }
       - { title: "TAISTO 數位韌性演習（芬蘭）", url: https://dvv.fi/taisto }
@@ -72,6 +83,8 @@ topics:
     pages: [respond/communication, prepare/comms-backup, scenarios/outage-risks, mesh/intro, mesh/g0mesh]
     further:
       - { title: "什麼是通訊韌性？定義、台灣脈絡與相關文章", url: https://crcolab.art/topics/communication-resilience/ }
+      - { title: "給公民社會的數位防災包", url: https://crcolab.art/pub/cso-gobag/ }
+      - { title: "斷網與斷電情境下的通訊韌性", url: https://crcolab.art/records/2026-06-08-rti-blackout-resilience/ }
       - { title: "非常通信確保のためのガイド・マニュアル（日本非常通信協議會）", url: https://www.bousai.go.jp/kaigirep/houkokusho/hukkousesaku/saigaitaiou/output_html_1/pdf/4.pdf }
       - { title: "若大規模斷網我們該怎麼辦？民間自主 Meshtastic 現場紀錄", url: https://kuma-academy.org/article/292 }
       - { title: "數位發展部", url: https://moda.gov.tw/ }
@@ -83,6 +96,9 @@ topics:
     site: [/about/]
     further:
       - { title: "什麼是海底電纜（海纜）？定義、台灣脈絡與相關文章", url: https://crcolab.art/topics/submarine-cables/ }
+      - { title: "【數位韌性論壇】地緣政治下海纜與網路基礎設施", url: https://crcolab.art/events/2026-03-25-digital-resilience-forum/ }
+      - { title: "數位韌性論壇——海纜、流量與應對方案", url: https://crcolab.art/records/2026-03-27-rti-forum-coverage/ }
+      - { title: "How does your digital service’s internet resilience stand in Taiwan?", url: https://crcolab.art/pub/net-resil-report-2026/ }
       - { title: "Submarine Cable Map", url: https://www.submarinecablemap.com/ }
       - { title: "水面下的台海危機？海底電纜：中國灰色地帶戰略新章", url: https://news.pts.org.tw/projects/taiwan-submarine-cable/ }
       - { title: "International Cable Protection Committee", url: https://www.iscpc.org/ }
@@ -94,6 +110,7 @@ topics:
     pages: [scenarios/outage-risks, scenarios/levels, scenarios/submarine-cables]
     further:
       - { title: "什麼是低軌衛星與非同步衛星？定義、台灣脈絡與相關文章", url: https://crcolab.art/topics/satellites/ }
+      - { title: "比較台灣與烏克蘭資安防衛經驗", url: https://crcolab.art/records/2026-04-10-dset-forum-coverage/ }
       - { title: "數位發展部", url: https://moda.gov.tw/ }
       - { title: "Eutelsat OneWeb", url: https://oneweb.net/ }
   - id: meshtastic
@@ -103,6 +120,8 @@ topics:
     pages: [mesh/intro, mesh/buying, mesh/firmware, mesh/taiwan-mesh, mesh/g0mesh, mesh/g0mesh-quickstart]
     further:
       - { title: "什麼是 Meshtastic 與 LoRa Mesh？定義、台灣脈絡與相關文章", url: https://crcolab.art/topics/meshtastic/ }
+      - { title: "Meshtastic 新手工作坊", url: https://crcolab.art/events/2026-07-19-mesh-newbies-workshop/ }
+      - { title: "台灣民間 Meshtastic 覆蓋率已達 80%", url: https://crcolab.art/records/2026-06-15-rti-meshtastic/ }
       - { title: "Meshtastic 官方文件", url: https://meshtastic.org/docs/introduction/ }
       - { title: "若大規模斷網我們該怎麼辦？民間自主 Meshtastic 現場紀錄", url: https://kuma-academy.org/article/292 }
   - id: civic-tech
@@ -113,6 +132,8 @@ topics:
     site: [/about/, /schedule/, /projects/]
     further:
       - { title: "什麼是公民科技與公民參與？定義、台灣脈絡與相關文章", url: https://crcolab.art/topics/civic-tech/ }
+      - { title: "數位韌性國際黑客松 2026", url: https://crcolab.art/events/hackathon-2026/ }
+      - { title: "公民社會如何參與數位韌性：台灣與印太對話", url: https://crcolab.art/events/2026-11-25-civil-society-indo-pacific-dialogue/ }
       - { title: "g0v 台灣零時政府", url: https://g0v.tw/ }
       - { title: "vTaiwan 公共政策開放協作", url: https://vtaiwan.tw/ }
       - { title: "開放文化基金會", url: https://ocf.tw/ }

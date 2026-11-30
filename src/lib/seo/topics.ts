@@ -42,3 +42,10 @@ export function definedTerm(t: Topic) {
     inDefinedTermSet: `${absoluteUrl(TOPICS_PATH)}#set`,
   };
 }
+
+// Further reading per handbook page (src/data/handbook-further.yaml), shown under its topics.
+import rawHandbookFurther from "../../data/handbook-further.yaml?raw";
+
+export type FurtherLink = { title: string; url: string };
+export const HANDBOOK_FURTHER = (yaml.load(rawHandbookFurther) ?? {}) as Record<string, FurtherLink[]>;
+export const handbookFurther = (pageId: string): FurtherLink[] => HANDBOOK_FURTHER[pageId] ?? [];
