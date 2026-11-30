@@ -4,6 +4,7 @@
 // whose <html lang> is English (/en/, /projects/, /design-kits/*) use English.
 import { composeTitle, ogImagePath, type Lang } from "./index";
 import { pageJsonLd } from "./jsonld";
+import { TOPICS, TOPICS_PATH, topicHeading, topicPath } from "./topics";
 
 export interface OgCard {
   /** Large pixel-font line on the card. */
@@ -126,6 +127,23 @@ export const PAGES: Record<string, PageSeo> = {
     "The DigiResiThon website UI kit in one specimen: header, landing hero, schedule timetable, project board and registration dialog, built from the design tokens.",
   ),
 };
+
+// One registry entry per topic page, generated from src/data/topics.yaml.
+PAGES[TOPICS_PATH] = {
+  title: composeTitle("主題：全社會韌性、數位韌性、通訊韌性與民防", "zh"),
+  description:
+    "數位韌性手冊的主題索引：全社會韌性、防衛韌性、灰色地帶作戰、民防、數位韌性、通訊韌性、海纜、低軌衛星、Meshtastic 與公民科技，每個主題附定義與手冊裡的相關頁面。",
+  lang: "zh",
+  og: { heading: "主題", kicker: "主題 TOPICS" },
+};
+for (const t of TOPICS) {
+  PAGES[topicPath(t.id)] = {
+    title: composeTitle(`${topicHeading(t)}手冊相關頁面`, "zh"),
+    description: t.def,
+    lang: "zh",
+    og: { heading: t.name, kicker: "主題 TOPICS" },
+  };
+}
 
 export function pageSeo(path: string): PageSeo {
   const entry = PAGES[path];

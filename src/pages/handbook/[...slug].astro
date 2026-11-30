@@ -8,6 +8,7 @@ import { ogImagePath } from "../../lib/seo";
 import { handbookSeo } from "../../lib/seo/handbook";
 import { ogAlt } from "../../lib/seo/pages";
 import { handbookJsonLd } from "../../lib/seo/jsonld";
+import { topicPath, topicsOfPage } from "../../lib/seo/topics";
 
 export async function getStaticPaths() {
   const pages = await getCollection("handbook");
@@ -29,6 +30,7 @@ const next = idx >= 0 && idx < siblings.length - 1 ? siblings[idx + 1] : null;
 const sectionName = SECTION_NAMES[page.data.section];
 const seo = handbookSeo(page);
 const path = `/handbook/${page.id}/`;
+const topics = topicsOfPage(page.id);
 ---
 <BaseLayout
   title={seo.title}
@@ -39,7 +41,7 @@ const path = `/handbook/${page.id}/`;
   ogImageAlt={ogAlt(seo.og, "zh")}
   section={seo.sectionName}
   modified={seo.modified}
-  jsonLd={handbookJsonLd({ path, title: page.data.title, description: seo.description, sectionName: seo.sectionName, modified: seo.modified, sourceUrl: page.data.sourceUrl })}
+  jsonLd={handbookJsonLd({ id: page.id, path, title: page.data.title, description: seo.description, sectionName: seo.sectionName, modified: seo.modified, sourceUrl: page.data.sourceUrl })}
 >
   <div class="handbook-page">
     <nav class="handbook-breadcrumb" aria-label="breadcrumb">
@@ -56,6 +58,14 @@ const path = `/handbook/${page.id}/`;
       <span>本頁同步自 <a href={page.data.sourceUrl} rel="external">HackMD 共筆</a></span>
       <span class="synced">最後同步：<time datetime={page.data.syncedAt}>{page.data.syncedAt}</time></span>
     </aside>
+    {topics.length > 0 && (
+      <nav class="article-topics" aria-label="相關主題">
+        <span class="topics-label">相關主題</span>
+        <ul>
+          {topics.map((t) => <li><a href={withBase(topicPath(t.id))}>{t.name}</a></li>)}
+        </ul>
+      </nav>
+    )}
     <nav class="article-nav" aria-label="前後頁">
       <span>
         {prev && <a href={withBase(`/handbook/${prev.id}/`)}>├─ 上一頁 {prev.data.title}</a>}
@@ -68,6 +78,30 @@ const path = `/handbook/${page.id}/`;
 </BaseLayout>
 
 <style>
+  .article-topics {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--sp-3, 12px);
+    margin-top: 32px;
+    font-family: var(--font-mono);
+  }
+  .article-topics .topics-label { color: var(--ink-2); }
+  .article-topics ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .article-topics a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 14px;
+    border: var(--border);
+  }
   .handbook-page {
     max-width: var(--container);
     margin: 0 auto;

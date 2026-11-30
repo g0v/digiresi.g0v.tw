@@ -3,6 +3,7 @@
 // Nothing invented (no authors, publish dates, ratings, FAQs, prices).
 import { loadEvents, type EventEntry } from "../events";
 import { SITE_NAME, SITE_ORIGIN, absoluteUrl, ogImagePath, type Lang } from "./index";
+import { TOPICS, TOPICS_PATH, definedTerm, topicPath, topicsOfPage, type Topic } from "./topics";
 
 type Node = Record<string, unknown>;
 const ID = {
@@ -35,6 +36,7 @@ export function organizationNode(): Node {
     logo: absoluteUrl("/icons/icon-512.png"),
     parentOrganization: { "@id": ID.g0v },
     sameAs: ["https://github.com/g0v/digiresi.g0v.tw", "https://g0v-digiresi.kktix.cc/"],
+    knowsAbout: TOPICS.map((t) => ({ "@type": "DefinedTerm", name: t.name, url: absoluteUrl(topicPath(t.id)) })),
   };
 }
 
@@ -119,6 +121,7 @@ export function pageJsonLd(path: string, page: { title: string; description: str
 
 /** TechArticle + BreadcrumbList for a synced handbook page. */
 export function handbookJsonLd(p: {
+  id: string;
   path: string;
   title: string;
   description: string;
@@ -126,6 +129,7 @@ export function handbookJsonLd(p: {
   modified: string;
   sourceUrl: string;
 }) {
+  const topics = topicsOfPage(p.id);
   return graph(
     {
       "@type": "TechArticle",
@@ -138,6 +142,7 @@ export function handbookJsonLd(p: {
       articleSection: p.sectionName,
       dateModified: p.modified,
       isBasedOn: p.sourceUrl,
+      ...(topics.length ? { keywords: topics.map((t) => t.name).join(","), about: topics.map(definedTerm) } : {}),
       image: absoluteUrl(ogImagePath(p.path)),
       isPartOf: { "@id": ID.handbook },
       publisher: { "@id": ID.org },
@@ -146,6 +151,50 @@ export function handbookJsonLd(p: {
       { name: "首頁", path: "/" },
       { name: "數位韌性手冊", path: "/handbook/" },
       { name: p.title, path: p.path },
+    ]),
+  );
+}
+
+/** /topics/: the topic index as a DefinedTermSet. */
+export function topicsIndexJsonLd(page: { title: string; description: string }) {
+  return graph(
+    {
+      ...webPage("CollectionPage", TOPICS_PATH, page.title, page.description, "zh"),
+      mainEntity: { "@id": `${absoluteUrl(TOPICS_PATH)}#set` },
+    },
+    {
+      "@type": "DefinedTermSet",
+      "@id": `${absoluteUrl(TOPICS_PATH)}#set`,
+      name: "數位韌性手冊主題",
+      url: absoluteUrl(TOPICS_PATH),
+      inLanguage: "zh-Hant-TW",
+      publisher: { "@id": ID.org },
+      hasDefinedTerm: TOPICS.map(definedTerm),
+    },
+    breadcrumb([
+      { name: "首頁", path: "/" },
+      { name: "主題", path: TOPICS_PATH },
+    ]),
+  );
+}
+
+/** /topics/<id>/: the term plus the handbook pages listed under it. */
+export function topicJsonLd(t: Topic, page: { title: string; description: string }, items: { title: string; path: string }[]) {
+  return graph(
+    {
+      ...webPage("CollectionPage", topicPath(t.id), page.title, page.description, "zh"),
+      about: definedTerm(t),
+      relatedLink: t.further.map((f) => f.url),
+      mainEntity: {
+        "@type": "ItemList",
+        numberOfItems: items.length,
+        itemListElement: items.map((it, i) => ({ "@type": "ListItem", position: i + 1, name: it.title, url: absoluteUrl(it.path) })),
+      },
+    },
+    breadcrumb([
+      { name: "首頁", path: "/" },
+      { name: "主題", path: TOPICS_PATH },
+      { name: t.name, path: topicPath(t.id) },
     ]),
   );
 }

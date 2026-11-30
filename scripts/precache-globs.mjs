@@ -15,6 +15,7 @@ export const precacheGlobs = [
   // the offline-fallback e2e test a real check. Do not "fix" the asymmetry.
   "index.html",
   "about/**/*.html",
+  "topics/**/*.html",
   "schedule/**/*.html",
   "projects/**/*.html",
   "en/**/*.html",

@@ -2,7 +2,8 @@
 // parser records INVALID-JSON otherwise), declare the schema.org context, and
 // give each node the properties its type needs. Per-page expectations follow
 // docs/seo/audit.md: WebSite + Organization on the home pages, one Event per
-// dated schedule entry, TechArticle + BreadcrumbList on handbook pages.
+// dated schedule entry, TechArticle + BreadcrumbList on handbook pages,
+// CollectionPage + DefinedTermSet/DefinedTerm on the topic pages.
 export const ORIGIN = "https://digiresi.g0v.tw";
 
 export const REQUIRED = {
@@ -17,6 +18,9 @@ export const REQUIRED = {
   TechArticle: ["headline", "url", "inLanguage", "dateModified", "isBasedOn"],
   BreadcrumbList: ["itemListElement"],
   ListItem: ["position", "name"],
+  ItemList: ["itemListElement"],
+  DefinedTerm: ["name", "url"],
+  DefinedTermSet: ["name", "hasDefinedTerm"],
 };
 
 const ISO_DATE = /^\d{4}-\d{2}-\d{2}(T[\d:.]+(Z|[+-]\d{2}:\d{2})?)?$/;
@@ -82,5 +86,7 @@ export function expectedTypes(path) {
   if (path === "/handbook/") return ["CollectionPage", "BreadcrumbList"];
   if (path.startsWith("/handbook/")) return ["TechArticle", "BreadcrumbList"];
   if (path === "/about/") return ["AboutPage", "BreadcrumbList"];
+  if (path === "/topics/") return ["CollectionPage", "BreadcrumbList", "DefinedTermSet"];
+  if (path.startsWith("/topics/")) return ["CollectionPage", "BreadcrumbList", "DefinedTerm", "ItemList"];
   return ["WebPage", "BreadcrumbList"];
 }

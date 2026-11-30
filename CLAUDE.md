@@ -54,6 +54,17 @@ Baseline: **https://crcolab.art** (repo `crcolab/crccolab.github.io`; the old
   Event per dated `src/data/events.yaml` entry on `/schedule/`, TechArticle +
   BreadcrumbList on handbook pages). Only real data; no invented authors, dates,
   ratings or FAQs.
+- **Topic pages:** `/topics/` and `/topics/<id>/` group handbook pages by the keywords people
+  search for (全社會韌性, 防衛韌性, 灰色地帶作戰, 民防, 數位韌性, 通訊韌性, 海纜, 低軌衛星,
+  Meshtastic, 公民科技). The data is **`src/data/topics.yaml`**: since the handbook can't be
+  tagged, each topic lists its handbook page ids, and `def` is both the opening definition and the
+  meta description (70–160 chars). `src/lib/seo/topics.ts` registers the pages in `PAGES`, gives
+  handbook pages a 相關主題 nav and JSON-LD `about`/`keywords`, and the Organization `knowsAbout`.
+  Each topic's `further` lists external further reading by the pages' own titles, from varied
+  sources (government, international bodies, open-source projects, civil society, media), always
+  including crcolab.art's `/topics/<id>/` (same ids), linked without naming the source. Every handbook page needs at least one topic (`tests/unit/topics.test.ts`), so a page
+  added by `npm run sync` must be added to a topic. Topic pages stay out of the header and footer
+  navigation; readers reach them from the handbook index and each handbook page's 相關主題.
 - **Crawl and AI files:** `src/pages/robots.txt.ts` (Content Signals, AI crawler
   groups by purpose, Sitemap line), `@astrojs/sitemap` in `astro.config.mjs`
   (`/offline/` excluded, `/` ↔ `/en/` hreflang, handbook `lastmod` = sync date),

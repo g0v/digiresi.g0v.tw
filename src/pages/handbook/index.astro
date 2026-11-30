@@ -34,6 +34,7 @@ const sections = SECTION_ORDER.map((section) => {
 <BaseLayout {...seoProps("/handbook/")}>
   <div class="handbook-index">
     <SectionHeader label="手冊" right="OFFLINE-FIRST" as="h1" />
+    <p class="topics-link">依主題瀏覽：<a href={withBase("/topics/")}>全社會韌性、數位韌性、通訊韌性、民防、海纜、Meshtastic 等主題 →</a></p>
     <Search />
     <div class="handbook-grid">
       {sections.map(({ section: _section, name, blurb, items }) => (
@@ -84,6 +85,7 @@ const sections = SECTION_ORDER.map((section) => {
 </BaseLayout>
 
 <style>
+  .topics-link { margin: 16px 0 0; }
   .handbook-index {
     max-width: var(--container);
     margin: 0 auto;

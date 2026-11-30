@@ -1,0 +1,98 @@
+---
+// One topic: its definition, every handbook page listed under it in
+// src/data/topics.yaml, related site pages and further reading.
+import { getCollection } from "astro:content";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { withBase } from "../../lib/base";
+import { SECTION_NAMES } from "../../lib/sections";
+import { handbookSeo } from "../../lib/seo/handbook";
+import { PAGES, pageSeo, seoProps } from "../../lib/seo/pages";
+import { topicJsonLd } from "../../lib/seo/jsonld";
+import { TOPICS, TOPICS_PATH, topicHeading, topicPath, type Topic } from "../../lib/seo/topics";
+
+export async function getStaticPaths() {
+  return TOPICS.map((topic) => ({ params: { id: topic.id }, props: { topic } }));
+}
+
+const { topic } = Astro.props as { topic: Topic };
+const path = topicPath(topic.id);
+const seo = pageSeo(path);
+const handbook = await getCollection("handbook");
+const items = topic.pages.map((id) => {
+  const page = handbook.find((p) => p.id === id);
+  if (!page) throw new Error(`src/data/topics.yaml: ${topic.id} lists unknown handbook page ${id}`);
+  return {
+    id,
+    title: page.data.title,
+    path: `/handbook/${id}/`,
+    section: SECTION_NAMES[page.data.section],
+    description: handbookSeo(page).description,
+  };
+});
+const sitePages = (topic.site ?? []).map((p) => ({ path: p, name: PAGES[p]?.og.heading ?? p }));
+---
+<BaseLayout {...seoProps(path)} jsonLd={topicJsonLd(topic, seo, items)}>
+  <div class="container page">
+    <nav class="crumb" aria-label="breadcrumb">
+      <a href={withBase(TOPICS_PATH)}>主題</a>
+      <span class="glyph" aria-hidden="true">├─</span>
+      <span>{topic.name}</span>
+    </nav>
+    <article class="prose-mono">
+      <h1 class="pixel-h-tc pixel-h-tc--2">{topicHeading(topic)}</h1>
+      <p class="alt">{topic.alt.join(" · ")}</p>
+      <p class="def">{topic.def}</p>
+    </article>
+    <section class="items">
+      <h2 class="pixel-h-tc pixel-h-tc--1">手冊相關頁面（{items.length}）</h2>
+      <ul class="page-tree">
+        {items.map((it, i) => (
+          <li>
+            <span class="tree-glyph" aria-hidden="true">{i === items.length - 1 ? "└─" : "├─"}</span>
+            <div>
+              <a href={withBase(it.path)}>{it.title}</a>
+              <span class="section">（{it.section}）</span>
+              <p>{it.description}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </section>
+    {sitePages.length > 0 && (
+      <section class="items">
+        <h2 class="pixel-h-tc pixel-h-tc--1">站內相關頁面</h2>
+        <ul class="plain">
+          {sitePages.map((p) => <li>→ <a href={withBase(p.path)}>{p.name}</a></li>)}
+        </ul>
+      </section>
+    )}
+    <section class="items">
+      <h2 class="pixel-h-tc pixel-h-tc--1">延伸閱讀</h2>
+      <ul class="plain">
+        {topic.further.map((f) => <li>→ <a href={f.url} rel="external">{f.title}</a></li>)}
+      </ul>
+    </section>
+    <nav class="other" aria-label="其他主題">
+      <h2 class="pixel-h-tc pixel-h-tc--1">其他主題</h2>
+      <ul>
+        {TOPICS.filter((t) => t.id !== topic.id).map((t) => <li><a href={withBase(topicPath(t.id))}>{t.name}</a></li>)}
+      </ul>
+    </nav>
+  </div>
+</BaseLayout>
+<style>
+  .page { padding-block: 48px 64px; }
+  .crumb { font-family: var(--font-mono); color: var(--ink-2); display: flex; gap: 8px; }
+  .prose-mono { max-width: 68ch; margin-top: 24px; }
+  .alt { color: var(--ink-2); }
+  .def { border-left: var(--border); padding-left: var(--sp-4); }
+  .items { margin-top: 40px; }
+  .page-tree { list-style: none; padding: 0; margin: 16px 0 0; display: grid; gap: var(--sp-4); }
+  .page-tree li { display: flex; gap: 8px; }
+  .page-tree p { margin: 4px 0 0; max-width: 68ch; color: var(--ink-2); }
+  .section { color: var(--ink-2); }
+  .plain { list-style: none; padding: 0; }
+  .other { margin-top: 40px; }
+  .other ul { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  .other a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; border: var(--border); }
+</style>

@@ -6,6 +6,7 @@ import type { EventEntry } from "../events";
 import { SITE_ORIGIN, absoluteUrl } from "./index";
 import { handbookSeo, type HandbookEntryLike } from "./handbook";
 import { PAGES } from "./pages";
+import { TOPICS, TOPICS_PATH, topicPath } from "./topics";
 
 const link = (title: string, path: string, note?: string) =>
   `- [${title}](${absoluteUrl(path)})${note ? `: ${note}` : ""}`;
@@ -38,6 +39,10 @@ export function llmsTxt(handbook: HandbookPage[], next: EventEntry | null): stri
     out.push(`- ${next.name}${facts ? `（${facts}）` : ""}${next.summary ? `：${next.summary}` : ""}`);
     if (next.registerUrl) out.push(`- [報名（KKTIX）](${next.registerUrl})`);
     out.push(`- [活動共筆（HackMD）](${next.url})`);
+  }
+  out.push("", "## 主題", "", link("主題索引", TOPICS_PATH, PAGES[TOPICS_PATH].description));
+  for (const t of TOPICS) {
+    out.push(link(`${t.name}（${t.alt.join("、")}）`, topicPath(t.id), `${t.def} 延伸閱讀：${t.further.map((f) => f.url).join(" ")}`));
   }
   out.push(
     "",

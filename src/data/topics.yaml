@@ -1,0 +1,118 @@
+# 主題頁（/topics/ 與 /topics/<id>/）：把手冊頁面依關鍵字歸類。src/content/handbook/ 由
+# `npm run sync` 從 HackMD 同步、不能手改，所以「哪一頁屬於哪個主題」記在這裡的 `pages`
+#（頁面 id = 網址 /handbook/<id>/）。每一頁手冊至少要屬於一個主題（tests/unit/topics.test.ts）。
+#
+# 規則：
+# - `def` 同時是頁面開頭的定義與 meta description，70–160 字、全站唯一；只寫一般定義，
+#   以及手冊共筆裡實際有的內容，不加共筆沒有的數字或事實。
+# - `further` 是延伸閱讀的外部連結（title 用該頁的實際標題），來源要多樣：政府、國際組織、
+#   開源專案、民間社群與媒體。每個主題都連到 crcolab.art 同 id 的主題頁（附出處的台灣政策
+#   脈絡與數據），只放連結，不另外標註來源。
+# - `site` 是同一主題的站內非手冊頁面。
+topics:
+  - id: whole-of-society-resilience
+    name: 全社會韌性
+    alt: [全社會防衛韌性, Whole-of-Society Resilience]
+    def: 全社會韌性是指面對戰爭、災害或基礎設施中斷時，不只靠政府與軍隊，而是由政府、企業、公民社會與每個家庭一起撐住、維持運作並快速恢復的能力。數位韌性手冊從斷網情境盤點到家庭常備物資，整理的正是民間這一端能先做的準備。
+    pages: [scenarios/levels, prepare/household-supplies, prepare/certifications, prepare/go-bag]
+    site: [/about/]
+    further:
+      - { title: "什麼是全社會韌性？定義、台灣脈絡與相關文章", url: https://crcolab.art/topics/whole-of-society-resilience/ }
+      - { title: "教育部全民安全指引專區", url: https://www.edu.tw/PrepareEDU/Default.aspx }
+      - { title: "Resilience, civil preparedness and Article 3（NATO）", url: https://www.nato.int/cps/en/natohq/topics_132722.htm }
+      - { title: "In case of crisis or war（瑞典民眾危機準備手冊）", url: https://www.mcf.se/en/advice-for-individuals/the-brochure-in-case-of-crisis-or-war/ }
+      - { title: "網路韌性入口網", url: https://resilience.ocf.tw/ }
+  - id: defense-resilience
+    name: 防衛韌性
+    alt: [Defense Resilience]
+    def: 防衛韌性是指社會在軍事威脅、灰色地帶侵擾或戰爭下，仍能維持政府運作、民生供應與通訊的能力。數位韌性手冊的情境篇盤點了臨戰時期、離島開戰，以及戰時通訊干擾與基礎設施遭攻擊時，網路與通訊可能怎麼失效。
+    pages: [scenarios/levels, scenarios/outage-risks, scenarios/submarine-cables]
+    further:
+      - { title: "什麼是防衛韌性？定義、台灣脈絡與相關文章", url: https://crcolab.art/topics/defense-resilience/ }
+      - { title: "國防安全研究院", url: https://indsr.org.tw/ }
+      - { title: "Resilience, civil preparedness and Article 3（NATO）", url: https://www.nato.int/cps/en/natohq/topics_132722.htm }
+      - { title: "Locked Shields（北約網路防禦演習）", url: https://ccdcoe.org/locked-shields/ }
+  - id: grey-zone
+    name: 灰色地帶作戰
+    alt: [灰色作戰, 灰色地帶行動, Grey-Zone Warfare, Gray Zone]
+    def: 灰色地帶作戰（灰色作戰、灰色地帶行動）是刻意停在戰爭門檻以下的施壓手段，例如破壞海纜、網路攻擊與認知作戰。數位韌性手冊的海纜篇回顧了海纜作為戰爭與灰色侵擾手段的歷史，並檢查海纜全斷時台灣常用的網路服務還能不能用。
+    pages: [scenarios/submarine-cables, respond/communication]
+    further:
+      - { title: "什麼是灰色地帶作戰（灰色作戰）？定義、台灣脈絡與相關文章", url: https://crcolab.art/topics/grey-zone/ }
+      - { title: "水面下的台海危機？海底電纜：中國灰色地帶戰略新章", url: https://news.pts.org.tw/projects/taiwan-submarine-cable/ }
+      - { title: "Doublethink Lab 台灣民主實驗室", url: https://doublethinklab.org/ }
+      - { title: "國防安全研究院", url: https://indsr.org.tw/ }
+  - id: civil-defense
+    name: 民防
+    alt: [民間防衛, Civil Defense]
+    def: 民防是平民在戰爭或重大災害中保護自己與社區的準備，包括避難、救護、物資、交通與通訊。數位韌性手冊的準備與應變篇整理了民防與防災相關證照、四口之家約三個月的常備物資清單、避難場所查詢、急救教學與緊急醫療資源。
+    pages: [prepare/certifications, prepare/household-supplies, prepare/shelter-locations, prepare/first-aid, prepare/go-bag, respond/health, respond/transport]
+    site: [/about/]
+    further:
+      - { title: "什麼是民防？定義、台灣脈絡與相關文章", url: https://crcolab.art/topics/civil-defense/ }
+      - { title: "教育部全民安全指引專區", url: https://www.edu.tw/PrepareEDU/Default.aspx }
+      - { title: "內政部消防署", url: https://www.nfa.gov.tw/ }
+      - { title: "黑熊學院", url: https://kuma-academy.org/ }
+      - { title: "In case of crisis or war（瑞典民眾危機準備手冊）", url: https://www.mcf.se/en/advice-for-individuals/the-brochure-in-case-of-crisis-or-war/ }
+  - id: digital-resilience
+    name: 數位韌性
+    alt: [Digital Resilience]
+    def: 數位韌性是指海纜、網路、雲端服務或電力出事時，社會、組織與個人仍能取得資訊、彼此聯絡並維持關鍵服務的能力。數位韌性手冊從斷網情境分級、海纜全斷時哪些服務還能用，到離線替代品與自架服務，一步步整理可以先做的事。
+    pages: [scenarios/levels, scenarios/outage-risks, scenarios/submarine-cables, selfhost/alternatives, selfhost/saas-guide, prepare/comms-backup]
+    site: [/about/, /schedule/]
+    further:
+      - { title: "什麼是數位韌性？定義、台灣脈絡與相關文章", url: https://crcolab.art/topics/digital-resilience/ }
+      - { title: "數位發展部", url: https://moda.gov.tw/ }
+      - { title: "網路韌性入口網", url: https://resilience.ocf.tw/ }
+      - { title: "TAISTO 數位韌性演習（芬蘭）", url: https://dvv.fi/taisto }
+  - id: communication-resilience
+    name: 通訊韌性
+    alt: [通訊備援, Communication Resilience]
+    def: 通訊韌性是指手機網路、市話或網際網路中斷時，仍有其他方式彼此聯絡、傳遞正確消息的能力。數位韌性手冊整理了災時的正確資訊來源、預防通訊中斷要提早做的準備，以及不靠電信基地台也能傳訊的 Meshtastic 通訊網。
+    pages: [respond/communication, prepare/comms-backup, scenarios/outage-risks, mesh/intro, mesh/g0mesh]
+    further:
+      - { title: "什麼是通訊韌性？定義、台灣脈絡與相關文章", url: https://crcolab.art/topics/communication-resilience/ }
+      - { title: "非常通信確保のためのガイド・マニュアル（日本非常通信協議會）", url: https://www.bousai.go.jp/kaigirep/houkokusho/hukkousesaku/saigaitaiou/output_html_1/pdf/4.pdf }
+      - { title: "若大規模斷網我們該怎麼辦？民間自主 Meshtastic 現場紀錄", url: https://kuma-academy.org/article/292 }
+      - { title: "數位發展部", url: https://moda.gov.tw/ }
+  - id: submarine-cables
+    name: 海纜
+    alt: [海底電纜, Submarine Cable, Undersea Cable]
+    def: 海底電纜（海纜）承載台灣絕大部分的對外網路流量，被拖斷或破壞時，國外的服務可能變慢或連不上。數位韌性手冊整理了連接台灣的國際與境內海纜、台日之間怎麼連線，並逐一檢查海纜全斷時 Google、Gmail 等常用服務還能不能用。
+    pages: [scenarios/submarine-cables, scenarios/levels, scenarios/outage-risks]
+    site: [/about/]
+    further:
+      - { title: "什麼是海底電纜（海纜）？定義、台灣脈絡與相關文章", url: https://crcolab.art/topics/submarine-cables/ }
+      - { title: "Submarine Cable Map", url: https://www.submarinecablemap.com/ }
+      - { title: "水面下的台海危機？海底電纜：中國灰色地帶戰略新章", url: https://news.pts.org.tw/projects/taiwan-submarine-cable/ }
+      - { title: "International Cable Protection Committee", url: https://www.iscpc.org/ }
+      - { title: "網路韌性入口網", url: https://resilience.ocf.tw/ }
+  - id: satellites
+    name: 低軌衛星
+    alt: [非同步衛星, 非同步軌道衛星, LEO, NGSO]
+    def: 低軌衛星（LEO）與其他非同步軌道衛星（NGSO）是海纜或基地台中斷時，維持對外連線的備援之一，但頻寬有限。數位韌性手冊記錄了 2024 年花蓮地震後部分斷訊地區改用 OneWeb 低軌衛星連網，以及情境分級裡以低軌通訊因應對外障礙的方向。
+    pages: [scenarios/outage-risks, scenarios/levels, scenarios/submarine-cables]
+    further:
+      - { title: "什麼是低軌衛星與非同步衛星？定義、台灣脈絡與相關文章", url: https://crcolab.art/topics/satellites/ }
+      - { title: "數位發展部", url: https://moda.gov.tw/ }
+      - { title: "Eutelsat OneWeb", url: https://oneweb.net/ }
+  - id: meshtastic
+    name: Meshtastic 與 LoRa Mesh
+    alt: [Meshtastic, LoRa Mesh, 網狀網路, 離網通訊, g0mesh]
+    def: Meshtastic 是開放原始碼的離網通訊系統，用 LoRa 無線電讓小型裝置互相轉傳訊息，不需要電信基地台、SIM 卡或網路。數位韌性手冊從入門介紹、購買裝置、刷韌體，到臺灣鏈網與 g0v 社群規劃的 g0mesh 骨幹網路，整理成一系列教學。
+    pages: [mesh/intro, mesh/buying, mesh/firmware, mesh/taiwan-mesh, mesh/g0mesh, mesh/g0mesh-quickstart]
+    further:
+      - { title: "什麼是 Meshtastic 與 LoRa Mesh？定義、台灣脈絡與相關文章", url: https://crcolab.art/topics/meshtastic/ }
+      - { title: "Meshtastic 官方文件", url: https://meshtastic.org/docs/introduction/ }
+      - { title: "若大規模斷網我們該怎麼辦？民間自主 Meshtastic 現場紀錄", url: https://kuma-academy.org/article/292 }
+  - id: civic-tech
+    name: 公民科技
+    alt: [公民參與, 民間, g0v, Civic Tech]
+    def: 公民科技是公民用開放原始碼與開放資料，自己動手解決公共問題。數位韌性松本身就是 g0v 公民科技社群的黑客松：大家一起盤點斷網情境、規劃 g0mesh 鏈網骨幹，並把成果寫成這本離線也能讀的數位韌性手冊。
+    pages: [scenarios/levels, mesh/g0mesh, mesh/g0mesh-quickstart, selfhost/saas-guide]
+    site: [/about/, /schedule/, /projects/]
+    further:
+      - { title: "什麼是公民科技與公民參與？定義、台灣脈絡與相關文章", url: https://crcolab.art/topics/civic-tech/ }
+      - { title: "g0v 台灣零時政府", url: https://g0v.tw/ }
+      - { title: "vTaiwan 公共政策開放協作", url: https://vtaiwan.tw/ }
+      - { title: "開放文化基金會", url: https://ocf.tw/ }

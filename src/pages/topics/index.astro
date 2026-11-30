@@ -1,0 +1,54 @@
+---
+// Topic index: every topic's definition, with how many handbook pages it covers.
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import SectionHeader from "../../components/SectionHeader.astro";
+import { withBase } from "../../lib/base";
+import { pageSeo, seoProps } from "../../lib/seo/pages";
+import { topicsIndexJsonLd } from "../../lib/seo/jsonld";
+import { TOPICS, TOPICS_PATH, topicHeading, topicPath } from "../../lib/seo/topics";
+
+const seo = pageSeo(TOPICS_PATH);
+---
+<BaseLayout {...seoProps(TOPICS_PATH)} jsonLd={topicsIndexJsonLd(seo)}>
+  <div class="container page">
+    <SectionHeader label="主題" right="TOPICS" as="h1" />
+    <p class="lead">
+      數位韌性手冊的頁面依關鍵字歸類。每個主題先給一段定義，點進去是手冊裡所有相關的頁面，
+      以及政府、國際組織與民間社群的延伸閱讀。
+    </p>
+    <ul class="topic-list">
+      {TOPICS.map((t) => (
+        <li class="card">
+          <div class="card-head">
+            <h2 class="pixel-h-tc"><a href={withBase(topicPath(t.id))}>{topicHeading(t)}</a></h2>
+            <span class="card-meta">{t.pages.length} 頁</span>
+          </div>
+          <div class="card-body">
+            <p class="alt">{t.alt.join(" · ")}</p>
+            <p>{t.def}</p>
+            <p class="more">
+              → <a href={withBase(topicPath(t.id))}>手冊相關頁面與延伸閱讀</a>
+            </p>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </div>
+</BaseLayout>
+<style>
+  .page { padding-block: 48px 64px; }
+  .lead { max-width: 68ch; margin: 24px 0 32px; }
+  .topic-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: var(--sp-5);
+  }
+  .topic-list h2 { margin: 0; font-size: inherit; }
+  .topic-list h2 a { color: inherit; text-decoration: none; }
+  .topic-list h2 a:hover { text-decoration: underline; }
+  .alt { color: var(--ink-2); margin-top: 0; }
+  .card-body p { max-width: 68ch; }
+  .more { margin-bottom: 0; }
+</style>
